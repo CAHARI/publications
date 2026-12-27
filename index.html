@@ -98,7 +98,7 @@ function mdToHtml(txt){const lines=txt.split('\n');let out='',para='';const flus
  for(const raw of lines){const t=raw.trim();
   if(t===''){flush();continue;}
   const img=t.match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
-  if(img){flush();out+='<figure><img src="'+img[2]+'" alt="'+img[1]+'"><figcaption>'+img[1]+'</figcaption></figure>';continue;}
+  if(img){flush();out+='<figure><img src="'+img[2]+'" alt="'+img[1]+'"></figure>';continue;}
   if(/^#{1,3}\s/.test(t)){flush();out+='<h3>'+t.replace(/^#{1,3}\s*/,'')+'</h3>';continue;}
   const fn=t.match(/^(\d+)\s+(.+)$/);
   if(fn&&fn[1].length<=3&&/^\d/.test(fn[2])){out+='<div class="footnote"><sup>'+fn[1]+'</sup> '+fn[2]+'</div>';continue;}
